@@ -558,8 +558,8 @@ const questions = [
     text: "If this moment had a color, what would it be?",
     options: [
       { emoji: "🟢", text: "Green", score: { green: 3 } },
-      { emoji: "🩷", text: "Pink", score: { pink: 3 } },
-      { emoji: "🟠", text: "Amber", score: { amber: 3 } },
+      { emoji: "🩷", text: "Pink / Red", score: { pink: 3 } },
+      { emoji: "🟠", text: "Amber / Gold / Yellow", score: { amber: 3 } },
       { emoji: "🔵", text: "Blue / Purple", score: { blue: 2, purple: 1 } },
     ]
   }
@@ -580,7 +580,7 @@ const results = {
     voice: '"You are gorgeous."',
     story: "You give so much — your time, your attention, your kindness — to everyone around you. But when was the last time you turned that toward yourself? You don't need to earn your own warmth. You already have every quality worth having. This is a gentle nudge: look at yourself the way someone who loves you does.",
     craft: "Petals and blossoms, embroidered in soft silk — each one a reminder that beauty doesn't need to justify itself. It simply is. So are you.",
-    products: ["Your color: Pink 🩷", "Look for pink pieces at our stall"]
+    products: ["Your color: Pink / Red 🩷❤️", "Look for pink & red pieces at our stall"]
   },
   amber: {
     name: "Abundance",
@@ -588,7 +588,7 @@ const results = {
     voice: '"Plant it. It will ripen."',
     story: "You have an idea — maybe you've had it for a while. Something you want to build, start, or become. The timing never feels quite right. But the persimmon doesn't wait for perfect conditions. It simply grows, one slow day at a time, until one morning it's ripe. Whatever you've been waiting to begin: now is close enough.",
     craft: "The persimmon — 柿柿如意 — is a symbol of everything coming to fruition. The embroiderer stitched it heavy on the branch, round and full. A small wish, made by hand, for you.",
-    products: ["Your color: Amber 🟠", "Look for amber & warm-toned pieces at our stall"]
+    products: ["Your color: Amber / Gold / Yellow 🟠✨", "Look for warm-toned pieces at our stall"]
   },
   blue: {
     name: "Calm",
@@ -690,13 +690,9 @@ function showResult() {
     const chips = document.getElementById('result-products');
     chips.innerHTML = '';
     r.products.forEach(p => {
-      const chip = document.createElement('a');
+      const chip = document.createElement('div');
       chip.className = 'product-chip';
       chip.textContent = p;
-      chip.href = '12.html';
-      chip.target = '_blank';
-      chip.style.textDecoration = 'none';
-      chip.style.cursor = 'pointer';
       chips.appendChild(chip);
     });
 
